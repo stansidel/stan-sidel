@@ -34,4 +34,4 @@ I had always been afraid to step out of the seemingly direct path to my nearest 
 
 Was it worth it to spend time on “unproductive” work? I believe it was. It might not pay off right away—but it may have unlocked paths I couldn’t walk before.
 
-How about you? Do you always stay on track? Or do you allow yourself to wander and explore? Share your experience in the comments.
+How about you? Do you always stay on track? Or do you allow yourself to wander and explore? Share your experience [through the contact page](/contact/).

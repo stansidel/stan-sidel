@@ -18,4 +18,4 @@ I don’t think that logic worked in my case. Those three hours of listening to 
 
 Even though I skipped so many hours of sleep, I let myself relax and recharge. But it only worked once, you can never replace sleep with anything else in the long run. What I learned from this is that I need to build enough time for recharging in my schedule. Until then, the whole thing just won’t work. So that’s my plan for this week.
 
-How do you keep your energy up? I’d love to hear what works for you—drop it in the comments.
+How do you keep your energy up? I’d love to hear what works for you—[drop me a line](/contact/).

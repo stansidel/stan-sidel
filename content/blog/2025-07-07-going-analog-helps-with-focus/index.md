@@ -35,6 +35,6 @@ Later, I sat down to write in my journal. I did worry if what I was going to wri
 
 I wonder how my experiment will go. Will I still feel the same benefits in another week? A month? I’ll keep you posted.
 
-In the meantime, I’d love to hear your thoughts on going analog. Share in the comments if you have tried this route yourself?
+In the meantime, I’d love to hear your thoughts on going analog. Share [through the contact page](/contact/) if you have tried this route yourself?
 
 P.S. I wrote the whole draft of this text by hand in my Moleskine notebook.
