@@ -1,0 +1,129 @@
+@font-face{font-family:Literata;font-weight:300;src:url(/fonts/Literata72pt-Light.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Literata;font-weight:300;font-style:italic;src:url(/fonts/Literata72pt-LightItalic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Literata;font-weight:400;src:url(/fonts/Literata72pt-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Literata;font-weight:400;font-style:italic;src:url(/fonts/Literata72pt-RegularItalic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Literata;font-weight:700;src:url(/fonts/Literata72pt-Bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Literata;font-weight:700;font-style:italic;src:url(/fonts/Literata72pt-BoldItalic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fira Sans";font-weight:200;src:url(/fonts/FiraSans-ExtraLight.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fira Sans";font-weight:200;font-style:italic;src:url(/fonts/FiraSans-ExtraLightItalic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fira Sans";font-weight:700;src:url(/fonts/FiraSans-Bold.woff2) format("woff2");font-display:swap}
+
+/* Sizes and colours come from the WordPress theme the site used before. */
+:root{
+  --bg:#fbf7ee; --text:#2f2c29; --muted:#686868; --panel:#fbfaf3; --line:color-mix(in srgb,currentColor 20%,transparent);
+  --small:.9rem;
+  --medium:clamp(.9rem,.9rem + (1vw - .2rem)*.471,1.2rem);
+  --large:clamp(1.2rem,1.2rem + (1vw - .2rem)*.941,1.8rem);
+  --xl:clamp(1.8rem,1.8rem + (1vw - .2rem)*.627,2.2rem);
+  --xxl:clamp(2rem,2rem + (1vw - .2rem)*1.255,2.8rem);
+  --gap:1.2rem; --side:clamp(30px,5vw,50px); --space:clamp(30px,7vw,70px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:300 var(--medium)/1.5 Literata,serif;letter-spacing:-.01em}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.1em}
+a:hover{text-decoration:none}
+:focus-visible{outline:2px solid;outline-offset:4px}
+img{max-width:100%;height:auto;vertical-align:bottom}
+h1,h2,h3,h4{font-family:"Fira Sans",sans-serif;font-weight:200;letter-spacing:-.02em;line-height:1.24;margin:0;text-wrap:pretty;overflow-wrap:anywhere}
+h1{font-size:var(--xxl)} h2{font-size:var(--xl)} h3{font-size:var(--large)} h4{font-size:var(--medium)}
+p{margin:0;text-wrap:pretty}
+ul{margin:0}
+.wide{width:calc(100% - 2*var(--side));max-width:1340px;margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:10px;top:10px;background:var(--bg);padding:10px;z-index:9}
+
+.site-header{display:flex;justify-content:space-between;align-items:center;gap:var(--gap);padding:20px 0}
+.site-title{font-size:var(--xl);letter-spacing:-.56px;text-transform:uppercase}
+.site-title a,.menu a,.site-footer a,h2 a,h3 a,.date a{text-decoration:none}
+.site-title a:hover,.menu a:hover,.site-footer a:hover,h2 a:hover,h3 a:hover,.date a:hover{text-decoration:underline}
+.menu ul{list-style:none;padding:0}
+.menu summary{cursor:pointer;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu-bar{display:flex;gap:var(--gap)}
+.menu-bar .sub{position:relative}
+.menu-bar .sub svg{margin-left:.3em}
+.menu-bar .sub button{all:unset;cursor:pointer}
+.menu-bar .sub button:focus-visible{outline:2px solid;outline-offset:4px}
+.menu-bar .sub ul{display:none;position:absolute;right:0;top:100%;z-index:2;background:var(--bg);border:1px solid var(--line);padding:.5em 1em;min-width:9em}
+.menu-bar .sub:hover ul,.menu-bar .sub:focus-within ul{display:block}
+.menu-bar .sub li{padding:.25em 0}
+.burger{display:none}
+@media (max-width:599px){
+  .menu-bar{display:none}
+  .burger{display:block}
+  .burger>summary{display:flex;padding:10px 0}
+  .burger[open]>summary{position:relative;z-index:4}
+  .menu-flat{position:absolute;inset:0 0 auto;z-index:3;background:var(--bg);padding:120px var(--side) 40px!important;border-bottom:1px solid var(--line);text-align:right}
+  .menu-flat li{margin-top:var(--gap)}
+  .menu-flat li li{margin-top:.6em}
+  .menu-flat span{color:var(--muted)}
+}
+
+main{margin-top:var(--space)}
+.card,.post,.list-title,.projects{width:calc(100% - 2*var(--side));max-width:645px;margin-inline:auto}
+.card{padding:var(--space) 0}
+.card>*+*{margin-top:var(--gap)}
+.cover{display:block}
+.cover img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.date,.date a{color:var(--muted)}
+.date{font-size:var(--small)}
+.card .date{margin-top:30px}
+.pagination{display:flex;justify-content:space-between;gap:var(--gap);margin-top:var(--space);letter-spacing:0}
+.pagination .next{margin-left:auto}
+
+.post{padding:var(--space) 0}
+.post .cover{margin-top:var(--gap)}
+.byline{font-size:var(--small);margin:var(--gap) 0 var(--space)}
+.post h1+.content{margin-top:var(--gap)}
+.content>*+*,.book>div>*+*{margin-top:var(--gap)}
+.content ul,.content ol{padding-left:40px}
+.content figure{margin-inline:0}
+.content>figure{text-align:center}
+.content figcaption{font-size:var(--small);line-height:1.4;margin-top:.5em}
+.content strong{font-weight:700}
+.content pre{font:inherit;background:var(--panel);padding:30px;margin-bottom:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.content pre code{font:inherit}
+.content blockquote{border-left:2px solid;margin-inline:0;padding-left:30px}
+.substack{display:block;max-width:100%;border:1px solid #eee;background:#fff}
+.tags{margin-top:calc(2*var(--space))}
+.tags a{display:inline-block;font-size:var(--small);font-weight:400;border:.5px solid var(--line);border-radius:20px;padding:5px 10px;text-decoration:none;margin:0 .3em .5em 0}
+.tags a:hover{text-decoration:underline}
+.post-nav{display:flex;justify-content:space-between;gap:var(--gap);margin-block:var(--space);border-top:1px solid var(--line);padding:30px 0}
+.post-nav div:last-child{text-align:right}
+.more{padding:var(--space) 0}
+.more h2{font-size:var(--small);font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.more ul{list-style:none;padding:0;margin-top:var(--gap)}
+.more li{display:flex;justify-content:space-between;align-items:center;gap:var(--gap);padding:20px 0;border-bottom:1px solid var(--line)}
+.more .date{flex:none}
+
+.button,button{display:inline-block;font:400 var(--medium)/1.5 Literata,serif;letter-spacing:-.01em;text-transform:uppercase;text-decoration:none;border:1px solid var(--text);background:none;color:var(--text);padding:.8em 1.6em;margin-right:.5em}
+button{background:var(--text);color:var(--bg);cursor:pointer;justify-self:start}
+button:disabled{opacity:.5;cursor:not-allowed}
+.contact{display:grid;gap:30px}
+.contact label{font-size:var(--small);font-weight:700}
+.contact label b{color:#b3261e}
+.contact input,.contact textarea{display:block;width:100%;margin-top:4px;padding:10px;font:300 1rem/1.5 Literata,serif;color:var(--text);background:#fff;border:1px solid #777}
+.contact .trap{display:none}
+.book{display:grid;grid-template-columns:1fr 2fr;gap:var(--side);margin-top:var(--space)!important}
+.book figure{margin:0}
+.links{list-style:none;padding:0!important}
+.links li{padding-bottom:35px}
+.links img{vertical-align:middle;margin:0 10px}
+.links a{font-size:var(--large)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:220px;object-fit:contain;background:var(--panel)}
+.projects{list-style:none;padding:0;max-width:1000px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--side)}
+.projects img{width:100%;height:190px;object-fit:contain;background:var(--panel);margin-bottom:var(--gap)}
+.projects h2{font-size:var(--large)}
+.projects a{text-decoration:none}
+.projects a:hover h2{text-decoration:underline}
+.projects p{margin-top:.5em}
+@media (max-width:599px){.book{grid-template-columns:1fr}.book img{max-width:280px}}
+
+.site-footer{display:flex;flex-wrap:wrap;gap:var(--gap) clamp(70px,10vw,140px);padding:var(--space) 0;margin-top:var(--gap)}
+.site-footer>div{margin-right:auto}
+.site-footer div p+p{margin-top:var(--gap)}
+.site-footer ul{list-style:none;padding:0}
+.site-footer li+li{margin-top:var(--gap)}

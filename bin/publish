@@ -1,0 +1,22 @@
+#!/bin/sh
+# Check the site and publish it: bin/publish "What changed"
+set -e
+cd "$(dirname "$0")/.."
+# The repository is public, so unfinished posts must not be uploaded.
+drafts=$(grep -lE '^draft: *true' content/blog/*/index.md || true)
+if [ -n "$drafts" ]; then
+  echo "These posts are still drafts. Remove the \"draft: true\" line, or move them to drafts/ (never uploaded):"
+  echo "$drafts"; exit 1
+fi
+command -v exiftool >/dev/null || { echo "exiftool is needed to remove locations from photos: brew install exiftool"; exit 1; }
+exiftool -q -q -r -overwrite_original -if '$GPSLatitude or $GPSPosition' -gps:all= -xmp-exif:all= -ext jpg -ext jpeg -ext png -ext webp content assets/uploads || true
+left=$(exiftool -q -q -r -if '$GPSLatitude or $GPSPosition' -p '$Directory/$FileName' content assets/uploads 2>/dev/null || true)
+[ -z "$left" ] || { echo "These pictures still contain a location, nothing was published:"; echo "$left"; exit 1; }
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+hugo --quiet --panicOnWarning -d "$tmp" || { echo "The site has a problem, nothing was published. Details:"; hugo -d "$tmp" 2>&1 | grep -E "WARN|ERROR"; exit 1; }
+git add -A
+git diff --cached --quiet && { echo "Nothing to publish"; exit 0; }
+git status --short
+git commit -qm "${1:-Update site}"
+git push
+echo "Pushed. The site updates in a minute or two."

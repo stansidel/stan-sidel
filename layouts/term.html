@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1 class="list-title">{{ partial "title.html" . }}</h1>
+{{ $p := .Paginate .Pages }}
+{{ partial "cards.html" $p.Pages }}{{ partial "pages.html" $p }}
+{{ end }}

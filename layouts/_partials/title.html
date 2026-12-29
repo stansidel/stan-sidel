@@ -1,0 +1,3 @@
+{{- $t := .Title -}}
+{{- if eq .Kind "term" }}{{ $t = printf "%s: %s" (cond (eq .Data.Plural "categories") "Category" "Tag") .Title }}{{ end -}}
+{{- return $t -}}

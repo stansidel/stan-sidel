@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := cond .IsHome (printf "%s – %s" site.Title site.Params.description) (printf "%s – %s" (partial "title.html" .) site.Title) }}
+{{- $desc := .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 200 }}
+{{- if or .IsNode (not $desc) }}{{ $desc = site.Params.description }}{{ end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- if .Params.noindex }}
+<meta name="robots" content="noindex">
+{{- end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ cond .IsHome site.Title (partial "title.html" .) }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ cond (eq .Section "blog") "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with .Params.cover }}{{ with partial "image.html" (dict "page" $ "src" .) }}{{ $og := .Fill "1200x630 jpg" }}
+<meta property="og:image" content="{{ $og.Permalink }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}{{ end }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "feed/index.xml" | absURL }}">
+<link rel="icon" href="/icons/favicon.ico" sizes="any">
+<link rel="icon" href="/icons/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Literata72pt-Light.woff2" as="font" type="font/woff2" crossorigin>
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wide">
+  <p class="site-title"><a href="/">{{ site.Title }}</a></p>
+  <nav class="menu" aria-label="Menu">
+    <details class="burger">
+      <summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16v1.5H4zM4 15h16v1.5H4z"/></svg></summary>
+      {{ partial "menu.html" (dict "page" . "flat" true) }}
+    </details>
+    {{ partial "menu.html" (dict "page" . "flat" false) }}
+  </nav>
+</header>
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+<footer class="site-footer wide">
+  <div>
+    <p class="site-title"><a href="/">{{ site.Title }}</a></p>
+    <p>{{ site.Params.description }}</p>
+  </div>
+  <ul>
+    <li><a href="/">Blog</a></li>
+    <li><a href="/books/">Books</a></li>
+    <li><a href="/projects/">Projects</a></li>
+  </ul>
+  <ul>
+    <li><a href="/links/">Links</a></li>
+    <li><a href="/contact/">Contact</a></li>
+    <li><a href="/feed/index.xml">RSS</a></li>
+  </ul>
+</footer>
+</body>
+</html>

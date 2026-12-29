@@ -1,0 +1,88 @@
+baseURL = "https://stan.sidel.family/"
+locale = "en-US"
+title = "Stan Sidel’s Notebook"
+enableRobotsTXT = true
+disableKinds = ["taxonomy"]
+
+[params]
+  description = "Family, travel, creative work, and the making of Panda Pu."
+  # Public key from https://web3forms.com. It only allows sending messages to
+  # the address it was made for, so it is fine to keep it in the repository.
+  web3formsKey = "3e0de374-8257-4688-a7b9-99807816af28"
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+# Addresses are the ones the WordPress site used.
+[permalinks.page]
+  blog = "/blog/:year/:month/:day/:slug/"
+[permalinks.term]
+  categories = "/blog/category/:slug/"
+  tags = "/blog/tag/:slug/"
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.highlight]
+  codeFences = false
+
+# Pictures from WordPress keep their old addresses.
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "assets/uploads"
+  target = "static/wp-content/uploads"
+
+# index.xml is the feed; index.html answers the bare /feed/ address.
+[outputFormats.RSS]
+  baseName = "feed/index"
+[outputFormats.FeedPage]
+  mediaType = "text/html"
+  baseName = "feed/index"
+  isPlainText = true
+  notAlternative = true
+[outputs]
+  home = ["html", "rss", "feedpage"]
+  section = ["html"]
+  term = ["html", "rss", "feedpage"]
+
+[[menus.main]]
+  name = "Blog"
+  pageRef = "/"
+  weight = 1
+[[menus.main]]
+  name = "Art"
+  url = "https://stansidel.art"
+  weight = 2
+[[menus.main]]
+  name = "Books"
+  pageRef = "/books"
+  weight = 3
+[[menus.main]]
+  identifier = "about"
+  name = "About"
+  weight = 4
+[[menus.main]]
+  name = "Contact"
+  parent = "about"
+  pageRef = "/contact"
+  weight = 1
+[[menus.main]]
+  name = "Projects"
+  parent = "about"
+  pageRef = "/projects"
+  weight = 2
+[[menus.main]]
+  name = "Links"
+  parent = "about"
+  pageRef = "/links"
+  weight = 3

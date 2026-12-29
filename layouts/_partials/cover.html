@@ -1,0 +1,6 @@
+{{- /* 3:2 picture at the top of a post */ -}}
+{{- $alt := .alt }}{{ $eager := .eager -}}
+{{- with partial "image.html" (dict "page" .page "src" .page.Params.cover) -}}
+{{- $s := .Fill "480x320 webp center" }}{{ $m := .Fill "768x512 webp center" }}{{ $l := .Fill "1290x860 webp center" -}}
+<img src="{{ $m.RelPermalink }}" srcset="{{ $s.RelPermalink }} 480w, {{ $m.RelPermalink }} 768w, {{ $l.RelPermalink }} 1290w" sizes="(max-width: 705px) calc(100vw - 60px), 645px" width="1290" height="860" alt="{{ $alt }}"{{ if $eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+{{- end -}}

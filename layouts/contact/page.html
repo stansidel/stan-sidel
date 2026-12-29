@@ -1,0 +1,20 @@
+{{ define "main" }}
+<article class="post">
+  <h1>{{ .Title }}</h1>
+  <div class="content">{{ .Content }}
+  {{ $key := site.Params.web3formsKey }}
+  {{ if not $key }}{{ if hugo.IsProduction }}{{ warnf "Contact form: params.web3formsKey is empty in hugo.toml, so messages will not be delivered" }}{{ end }}{{ end }}
+  <form class="contact" action="https://api.web3forms.com/submit" method="post">
+    <input type="hidden" name="access_key" value="{{ $key }}">
+    <input type="hidden" name="subject" value="Message from stan.sidel.family">
+    <input type="hidden" name="redirect" value="{{ "contact/thanks/" | absURL }}">
+    <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label>First Name <b>*</b><input type="text" name="name" autocomplete="given-name" required></label>
+    <label>Email Address <b>*</b><input type="email" name="email" autocomplete="email" required></label>
+    <label>Phone Number<input type="tel" name="phone" autocomplete="tel"></label>
+    <label>Message <b>*</b><textarea name="message" rows="6" maxlength="5000" required></textarea></label>
+    <button type="submit"{{ if not $key }} disabled{{ end }}>Submit</button>
+  </form>
+  </div>
+</article>
+{{ end }}

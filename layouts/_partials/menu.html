@@ -1,0 +1,12 @@
+{{- $p := .page }}{{ $flat := .flat }}
+<ul class="{{ cond $flat "menu-flat" "menu-bar" }}">
+{{- range site.Menus.main }}
+  {{- if .HasChildren }}
+  <li{{ if not $flat }} class="sub"{{ end }}>{{ if $flat }}<span>{{ .Name }}</span>{{ else }}<button type="button" aria-haspopup="true">{{ .Name }}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8l4.5-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>{{ end }}
+    <ul>{{ range .Children }}<li><a href="{{ .URL }}"{{ if $p.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>{{ end }}</ul>
+  </li>
+  {{- else }}
+  <li><a href="{{ .URL }}"{{ if $p.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+  {{- end }}
+{{- end }}
+</ul>

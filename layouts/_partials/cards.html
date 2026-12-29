@@ -1,0 +1,9 @@
+{{- range $i, $p := . }}
+<article class="card">
+  {{ with .Params.cover }}<a class="cover" href="{{ $p.RelPermalink }}">{{ partial "cover.html" (dict "page" $p "alt" $p.Title "eager" (eq $i 0)) }}</a>{{ end }}
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ .Summary | plainify | htmlUnescape }}</p>
+  <p><a href="{{ .RelPermalink }}">Read more -&gt;</a></p>
+  <p class="date"><a href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "January 2, 2006" }}</time></a></p>
+</article>
+{{- end }}

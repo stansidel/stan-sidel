@@ -1,0 +1,28 @@
+#!/bin/sh
+# Start a post: bin/new "My title"
+set -e
+[ -n "$1" ] || { echo 'Usage: bin/new "Post title"'; exit 1; }
+cd "$(dirname "$0")/.."
+slug=$(printf %s "$1" | iconv -f UTF-8 -t ASCII//TRANSLIT 2>/dev/null | tr 'A-Z' 'a-z' | tr -d "'\"" | tr -cs 'a-z0-9' '-' | sed 's/^-//; s/-$//')
+[ -n "$slug" ] || { echo "Please use some Latin letters in the title; you can change it in the file later."; exit 1; }
+dir="content/blog/$(date +%Y-%m-%d)-$slug"
+[ -e "$dir" ] && { echo "$dir already exists"; exit 1; }
+mkdir -p "$dir"
+title=$(printf %s "$1" | sed 's/\\/\\\\/g; s/"/\\"/g')
+zone=$(date +%z | sed 's/\(..\)$/:\1/')
+cat > "$dir/index.md" <<POST
+---
+title: "$title"
+date: $(date +%Y-%m-%dT%H:%M:%S)$zone
+slug: $slug
+draft: true
+categories: ["Life"]
+tags: []
+summary: ""
+# cover: photo.jpg
+# coverAlt: ""
+---
+
+POST
+echo "$dir/index.md"
+if [ "$(uname)" = Darwin ] && [ -t 1 ]; then open "$dir/index.md"; fi

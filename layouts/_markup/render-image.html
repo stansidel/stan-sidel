@@ -1,0 +1,5 @@
+{{- $alt := .Text }}{{ $cap := .Title -}}
+{{- with partial "image.html" (dict "page" .Page "src" .Destination) -}}
+{{- $w := math.Min .Width 1290 | int }}{{ $l := .Resize (printf "%dx webp" $w) }}{{ $s := .Resize (printf "%dx webp" (math.Min .Width 645 | int)) -}}
+<figure><img src="{{ $l.RelPermalink }}" srcset="{{ $s.RelPermalink }} {{ $s.Width }}w, {{ $l.RelPermalink }} {{ $l.Width }}w" sizes="(max-width: 705px) calc(100vw - 60px), 645px" width="{{ $l.Width }}" height="{{ $l.Height }}" alt="{{ $alt }}" loading="lazy">{{ with $cap }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- end -}}

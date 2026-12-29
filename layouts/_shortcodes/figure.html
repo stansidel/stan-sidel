@@ -1,0 +1,4 @@
+{{- $name := .Get "resource" -}}
+{{- with .Page.Resources.GetMatch (printf "*%s*" $name) -}}{{ $t := .Fit "480x480 webp" -}}
+<figure><a href="{{ .RelPermalink }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ .Title }}" loading="lazy"></a><figcaption>{{ .Title }}</figcaption></figure>
+{{- else }}{{ errorf "No picture %q in %s" $name .Page.File.Path }}{{ end -}}

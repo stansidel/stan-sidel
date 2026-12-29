@@ -1,0 +1,9 @@
+{{- /* Finds a picture next to the post, or among the old WordPress uploads. */ -}}
+{{- $img := false -}}
+{{- if hasPrefix .src "/wp-content/uploads/" -}}
+  {{- $img = resources.Get (strings.TrimPrefix "/wp-content/" .src) -}}
+{{- else if not (hasPrefix .src "http") -}}
+  {{- $img = .page.Resources.Get .src -}}
+{{- end -}}
+{{- if not $img }}{{ errorf "Picture %q not found, used in %s" .src .page.File.Path }}{{ end -}}
+{{- return $img -}}

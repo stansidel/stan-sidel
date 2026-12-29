@@ -1,0 +1,2 @@
+{{- $s := .Params.date_start | default (.Date.Format "2006-01") }}{{ $e := .Params.date_end -}}
+{{ substr (string $s) 0 4 }}{{ with $e }}{{ if ne (substr (string .) 0 4) (substr (string $s) 0 4) }}–{{ substr (string .) 0 4 }}{{ end }}{{ end -}}

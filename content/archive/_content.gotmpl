@@ -1,0 +1,14 @@
+{{- /* Year, month and day pages, made from the folder names in content/blog. */ -}}
+{{- $seen := dict -}}
+{{- range os.ReadDir "content/blog" -}}
+  {{- if and .IsDir (findRE `^\d{4}-\d\d-\d\d-` .Name) -}}
+    {{- $d := time.AsTime (substr .Name 0 10) -}}
+    {{- range slice (slice "2006" "2006" "Year") (slice "2006-01" "January 2006" "Month") (slice "2006-01-02" "January 2, 2006" "Day") -}}
+      {{- $prefix := $d.Format (index . 0) -}}
+      {{- if not (index $seen $prefix) -}}
+        {{- $seen = merge $seen (dict $prefix true) -}}
+        {{- $.AddPage (dict "path" $prefix "title" (printf "%s: %s" (index . 2) ($d.Format (index . 1))) "url" (printf "/blog/%s/" (replace $prefix "-" "/")) "params" (dict "prefix" $prefix) "sitemap" (dict "disable" true)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

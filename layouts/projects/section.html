@@ -1,0 +1,8 @@
+{{ define "main" }}
+<div class="post"><h1>{{ .Title }}</h1><div class="content">{{ .Content }}</div></div>
+<ul class="projects">
+{{ range .RegularPages }}<li><a href="{{ .RelPermalink }}">
+  {{ with .Resources.GetMatch "*featured*" }}{{ with .Fit "640x400 webp" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}{{ end }}
+  <h2>{{ .Title }}</h2></a><p>{{ .Params.subtitle }}</p><p class="date">{{ partial "dates.html" . }}</p></li>
+{{ end }}</ul>
+{{ end }}
