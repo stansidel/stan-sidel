@@ -2,14 +2,17 @@
 layout: project
 collection: projects
 title: Plussios
-subtitle: Plan and control of personal finances with the envelope method. Web and mobile apps.
+subtitle: Envelope budgeting in Google Sheets, with companion tools for everyday use.
 date_start: 2020-07
 date_end: ""
 date: 2020-07-01 22:59:06 +0500
 resources:
-- src: images/plussios-desktop-budget.png
-  title: Web Plussios, budget
+- src: images/featured.png
+  title: "Plussios budgeting template in Google Sheets, with sample figures"
   name: featured
+- src: images/plussios-desktop-budget.png
+  title: Original Plussios web app, budget (earlier version)
+  name: original-web-budget
 - src: images/plussios-mobile-categories.png
   title: Mobile Plussios, main screen
   name: mobile-categories
@@ -22,26 +25,29 @@ resources:
 - src: images/plussios-mobile-login.png
   title: Mobile Plussios, login screen
   name: mobile-login
-featured_position: top
+featured_position: fit
 ---
 
-Plussios helps the users to stay on top of their personal and family finances.
-Mobile and web apps allows to plan future expanses based on the present income.
-This approach sets the apps apart from the competition because other apps set limits based on just previous periods expanses or pure wishes.
+Plussios began as a web and mobile app for planning personal and family finances using the envelope method: divide the money you already have between the things it needs to cover, then adjust the plan when circumstances change.
 
-Plussios apps visualize the process of budget altering - when the user overspend some category
-it's easy to fix that by moving money from another category.
+The project later moved towards Google Sheets. The budgeting template keeps the plan in a spreadsheet that users can own and adapt, with categories for allocating money, recording spending and moving funds between envelopes.
 
-The mobile apps at the moment only allows to add new expanses and income. Adjusting the budget is to be implemented soon.
+I also built companion tools around the spreadsheet: a Telegram bot for recording transactions and checking budget totals, and a native iOS app with widgets for viewing the current budget and expenses. Work on an Apple Watch companion brought budget totals to the wrist.
 
-Project site - [https://www.plussios.com](https://www.plussios.com).
+The current public offering is the Google Sheets template. It continues the original idea of planning with the money available and making adjustments visible, while giving users more control over the underlying data.
 
-{{<playstore-badge url="https://play.google.com/store/apps/details?id=com.plussios" width="10em">}}
+[Plussios budgeting template](https://www.plussios.com/).
 
-The iPhone app is in progress. Apple doesn't allow to publish the app without in-app subscriptions. The paid tiers of the app are only available to purchase in the Web app at the moment.
+{{< gallery >}}
+    {{< figure resource="featured" >}}
+{{< /gallery >}}
 
-{{< gallery title="Plussios Screenshots" >}}
-    {{< figure resource="featured" thumb-class="fill" >}}
+### Earlier web and mobile apps
+
+These screenshots show the original version of Plussios, before the move towards Google Sheets.
+
+{{< gallery title="Earlier Plussios apps" >}}
+    {{< figure resource="original-web-budget" thumb-class="fill" >}}
     {{< figure resource="mobile-categories" thumb-class="top" >}}
     {{< figure resource="mobile-transaction" thumb-class="top" >}}
     {{< figure resource="mobile-pick-category" thumb-class="top" >}}
